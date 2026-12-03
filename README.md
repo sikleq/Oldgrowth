@@ -32,6 +32,9 @@ by its stump, so the ground under the trees shows.
 When a patch shipped the very same map file as an earlier one, its folder holds only `info.json`, and
 `versions.json` says which patch it matches (`same_as`).
 
+A client update that only redecorates the map (walkability, heights and every gameplay entity stay the same) gets no
+folder of its own: the new file is listed in `same_maps` of the version it matches.
+
 ## How it is made
 
 1. **The map file of every patch.** `game/dota/maps/dota.vpk` lives in Steam depot 373301. For each patch the

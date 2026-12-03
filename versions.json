@@ -6123,6 +6123,13 @@
    "edge": 64,
    "z_river": 0.0
   },
+  "same_maps": [
+   {
+    "sha1": "a955e60bc9f556d563f15ce345a1fdff0406418c",
+    "date": "2026-12-03",
+    "changes": "decorations only: walkability, heights and every gameplay entity are the same"
+   }
+  ],
   "counts": {
    "ent_dota_tree": 2394,
    "ent_dota_fountain": 2,
