@@ -15,7 +15,7 @@ versions/<patch>/mapdata.json  every map object with its position, read from the
 versions/<patch>/entities.json.gz  the map file's FULL entity list as decompiled, every class and key
 versions/<patch>/gridnav.bin.gz    the map's walk grid (maps/dota.gnv cells: bit 0 walkable, bit 4 no wards,
                                    20 = the void beyond the map)
-versions/<patch>/elev.bin.gz       the height level of each cell (0 = river, +1 per 128 units, 255 = no ground)
+versions/<patch>/elev.bin.gz       the height level of each cell as the game counts it for vision (0 = river)
 versions/<patch>/fow.bin.gz        1 in each cell holding a vision blocker node, else 0
                                    (all three: uint8, row by row from the grid's min_y, w × h of info.json "grid")
 versions/<patch>/info.json     the patch's date and the exact map file it shipped
@@ -66,10 +66,14 @@ folder of its own: the new file is listed in `same_maps` of the version it match
    `entities.json.gz` keeps everything else too, as Source2Viewer gives it (`_lump` names the entity lump).
 4. **The grids.** One 64-unit cell grid per map file, taken from its `maps/dota.gnv` header (before 7.33
    260 × 260 from (−8320, −8320), since 7.33 320 × 328 from (−10240, −10752)); `info.json` "grid" gives
-   `w`, `h`, `min_x`, `min_y`, `edge` and `z_river`. Heights: the highest point of the map's physics surface
-   (`world_physics`, its "physics_group" mesh) over each cell's centre; the river is the lowest 128-unit layer that
-   covers at least 1 % of the ground, and each cell's level is its height above it in steps of 128. Vision blockers:
-   the cells of the `ent_fow_blocker_node` entities of the main entity lump.
+   `w`, `h`, `min_x`, `min_y`, `edge` and `z_river`. Heights: the ground height of the map's `maps/dota.vhcg` at
+   each cell's centre; where it has none, the highest point of the map's physics surface (`world_physics`, its
+   "physics_group" mesh); where neither has any, level 0. The river is the lowest 128-unit layer that covers at least
+   1 % of the ground, and a cell's level is how many of the borders 96, 224, 352, 480, ... above the river its height
+   reaches. The borders were checked against the game's code from 7.35 on; older maps use the same rule, unchecked
+   against their own builds. Until 2026-12-04 the levels here were heights rounded to the nearest 128, which put many
+   slopes a level too high, and 255 stood for "no ground". Vision blockers: the cells of the `ent_fow_blocker_node`
+   entities of the main entity lump.
 
 The scripts are in [sikleq/Sloppy](https://github.com/sikleq/Sloppy) — `scripts/gen/map_history.py`,
 `scripts/gen/stitch_sfm.py`, `scripts/gen/mend_map.py`, `scripts/gen/extract_map_entities.py`,
