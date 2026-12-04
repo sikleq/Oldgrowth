@@ -6215,5 +6215,59 @@
    },
    "lane_creep_movespeed_path": 3
   }
+ },
+ {
+  "patch": "7.42a-v2",
+  "date": "2026-12-04",
+  "map_sha1": "ee80b3d697cd712d400c3278d0e1348a3bc6b4e7",
+  "manifest": "3938155171387627360",
+  "changes": "client update of 2026-12-04 inside 7.42a (build 7006, 01:34 UTC; no patch notes): 2 trees added in the bottom-left row (x -2240 and -1792, y -7168); 12 vision blocker nodes left over the pit by the Radiant bottom lane since the map edge moved in 7.33 (x -2272 ... -1696, y -7136 ... -6880) moved out beyond the edge; decorations: a red light and fireflies near the top edge (x -2412, y 6616) and, since the file of 2026-12-03, gift boxes and candles at two spots of the river (x -2306, y 1210 and x 1650, y -1950); walkability unchanged; the physics mesh was recompiled (already in the file of 2026-12-03), so 29 cells got another height level; nothing else moved",
+  "grid": {
+   "w": 320,
+   "h": 328,
+   "min_x": -10240.0,
+   "min_y": -10752.0,
+   "edge": 64,
+   "z_river": 0.0
+  },
+  "counts": {
+   "ent_dota_tree": 2396,
+   "ent_dota_fountain": 2,
+   "ent_dota_shop": 4,
+   "npc_dota_fort": 2,
+   "npc_dota_watch_tower": 2,
+   "npc_dota_lantern": 10,
+   "npc_dota_unit_twin_gate": 2,
+   "npc_dota_xp_fountain": 2,
+   "npc_dota_lotus_pool": 2,
+   "npc_dota_mango_tree": 0,
+   "npc_dota_healer": 0,
+   "dota_item_rune_spawner_bounty": 2,
+   "dota_item_rune_spawner_powerup": 2,
+   "dota_item_rune_spawner_xp": 0,
+   "npc_dota_tower": 22,
+   "npc_dota_barracks": 12,
+   "npc_dota_filler": 14,
+   "npc_dota_neutral_spawner": 28,
+   "npc_dota_roshan_spawner": 2,
+   "npc_dota_miniboss_spawner": 2,
+   "trigger_multiple": 28,
+   "path_corner": 62,
+   "npc_dota_spawner": 6,
+   "dota_movespeed_modifier_path": 5,
+   "lane_creep_movespeed_path": 3,
+   "trigger_no_wards": 7,
+   "trigger_shop": 8,
+   "trigger_boss_attackable": 2,
+   "info_player_start": 10,
+   "info_courier_spawn": 12,
+   "ent_dota_neutral_item_stash": 2,
+   "camps_by_type": {
+    "0": 6,
+    "1": 14,
+    "2": 6,
+    "3": 2
+   }
+  }
  }
 ]
