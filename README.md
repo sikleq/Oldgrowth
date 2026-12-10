@@ -90,4 +90,5 @@ own.
 ## License
 
 Dota 2, its map and everything shown on it are © Valve Corporation. This is an unofficial fan project, not
-affiliated with or endorsed by Valve. The tables and the scripts that build them may be used freely.
+affiliated with or endorsed by Valve. The scripts and the tables they build are under the [MIT License](LICENSE);
+it does not cover the game content itself.
